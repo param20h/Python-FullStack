@@ -1,32 +1,20 @@
 # Virtual environments
-.venv
+.venv/
 venv/
 env/
-ENV/
 
 # Python cache
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
+*.pyc
+*.pyo
+*.pyd
 
-# Distribution / packaging
-.Python
+# Build & Distribution
 build/
-develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
 *.egg
+*.whl
 
 # Testing
 .pytest_cache/
@@ -36,20 +24,25 @@ htmlcov/
 # IDE
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
 
 # OS
 .DS_Store
 Thumbs.db
 
+# Environment
+.env
+.env.local
+
 # Logs
 *.log
 
-# Environment variables
-.env
-.env.local
+# Data files
+*.csv
+*.json
+*.txt
+*.xlsx
+*.db
+
 
 # Project specific
 pypy.txt
