@@ -1,0 +1,17 @@
+<!-- user.html -->
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>{{ username }}</h1>
+    
+    {% if age >= 18 %}
+        <p>You are an adult.</p>
+    {% else %}
+        <p>You are a minor.</p>
+    {% endif %}
+    
+    {% if username == 'admin' %}
+        <a href="/admin">Admin Panel</a>
+    {% endif %}
+</body>
+</html>

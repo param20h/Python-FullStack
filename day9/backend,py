@@ -1,0 +1,84 @@
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+# In-memory database (list of dictionaries)
+users = [
+    {"id": 1, "name": "Alice", "email": "alice@example.com"},
+    {"id": 2, "name": "Bob", "email": "bob@example.com"}
+]
+
+# GET - Retrieve all users
+@app.route('/users', methods=['GET'])
+def get_users():
+    return jsonify(users), 200
+
+# GET - Retrieve single user by ID
+@app.route('/users/<int:user_id>', methods=['GET'])
+def get_user(user_id):
+    user = next((u for u in users if u['id'] == user_id), None)
+    if user:
+        return jsonify(user), 200
+    return jsonify({"error": "User not found"}), 404
+
+# POST - Create new user
+@app.route('/users', methods=['POST'])
+def create_user():
+    data = request.get_json()
+    new_user = {
+        "id": len(users) + 1,
+        "name": data.get('name'),
+        "email": data.get('email')
+    }
+    users.append(new_user)
+    return jsonify(new_user), 201
+
+# PUT - Update entire user (replace)
+@app.route('/users/<int:user_id>', methods=['PUT'])
+def update_user(user_id):
+    user = next((u for u in users if u['id'] == user_id), None)
+    if user:
+        data = request.get_json()
+        user['name'] = data.get('name')
+        user['email'] = data.get('email')
+        return jsonify(user), 200
+    return jsonify({"error": "User not found"}), 404
+
+# PATCH - Partial update
+@app.route('/users/<int:user_id>', methods=['PATCH'])
+def patch_user(user_id):
+    user = next((u for u in users if u['id'] == user_id), None)
+    if user:
+        data = request.get_json()
+        if 'name' in data:
+            user['name'] = data['name']
+        if 'email' in data:
+            user['email'] = data['email']
+        return jsonify(user), 200
+    return jsonify({"error": "User not found"}), 404
+
+# DELETE - Remove user
+@app.route('/users/<int:user_id>', methods=['DELETE'])
+def delete_user(user_id):
+    global users
+    user = next((u for u in users if u['id'] == user_id), None)
+    if user:
+        users = [u for u in users if u['id'] != user_id]
+        return jsonify({"message": "User deleted"}), 200
+    return jsonify({"error": "User not found"}), 404
+
+# HEAD - Get headers only (no body)
+@app.route('/users', methods=['HEAD'])
+def head_users():
+    return '', 200
+
+# OPTIONS - Get allowed methods
+@app.route('/users', methods=['OPTIONS'])
+def options_users():
+    return '', 200, {
+        'Allow': 'GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS',
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS'
+    }
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)

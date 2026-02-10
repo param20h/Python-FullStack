@@ -1,0 +1,9 @@
+LICENSE
+README.md
+pyproject.toml
+src/asciiartpackage/__init__.py
+src/asciiartpackage/greet.py
+src/asciiartpackage.egg-info/PKG-INFO
+src/asciiartpackage.egg-info/SOURCES.txt
+src/asciiartpackage.egg-info/dependency_links.txt
+src/asciiartpackage.egg-info/top_level.txt

@@ -1,0 +1,37 @@
+# "r"  = Read
+#       Opens file for reading only.
+#       File MUST exist.
+
+# "w"  = Write (overwrite)
+#       Creates a new file OR truncates (erases) existing file.
+
+# "a"  = Append
+#       Writes at the end of the file.
+#       Creates file if it doesn’t exist.
+
+# "x"  = Exclusive creation
+#       Creates a new file.
+#       Fails if file already exists.
+
+# "r+" = Read + Write
+#       File must exist.
+#       Pointer at beginning.
+
+# "w+" = Write + Read
+#       Overwrites existing file or creates new one.
+
+# "a+" = Append + Read
+#       Read anywhere, write only at the end.
+
+# "rb" = Read Binary
+#       Used for images, audio, video, executables.
+
+# "wb" = Write Binary
+#       Overwrites or creates binary file.
+
+# "ab" = Append Binary
+#       Appends binary data.
+
+# "rb+" = Read + Write Binary
+# "wb+" = Write + Read Binary
+# "ab+" = Append + Read Binary

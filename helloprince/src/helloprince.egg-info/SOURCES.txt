@@ -1,0 +1,9 @@
+LICENSE
+README.md
+pyproject.toml
+src/helloprince/__init__.py
+src/helloprince/greet.py
+src/helloprince.egg-info/PKG-INFO
+src/helloprince.egg-info/SOURCES.txt
+src/helloprince.egg-info/dependency_links.txt
+src/helloprince.egg-info/top_level.txt

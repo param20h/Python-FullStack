@@ -1,0 +1,59 @@
+body {
+    background-color: #020617;
+    color: #e5e7eb;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    padding: 40px;
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    min-height: 100vh;
+    margin: 0;
+}
+form h1 {
+    color :#767676;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    display: block;
+    justify-content: baseline;
+}
+form p {
+    color :#ff0000;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    display: block;
+    justify-content: baseline;
+}
+
+form {
+    
+    max-width: 400px;
+    width: 100%;
+    background: #06134f;
+    border: 1px solid #e3e4e6;
+    padding: 30px;
+    border-radius: 8px;
+
+}
+
+input, textarea, select, button {
+    width: 80%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    font-family: 'Courier New', Courier, monospace;
+    box-sizing: border-box;
+    color: #e5e7eb;
+    border: 1px solid #00b3ff;
+
+}
+
+button {
+    background-color: #00b3ff;
+    border: 1px solid #e3e4e6;
+    cursor:pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #ff0000;
+} 
+
+

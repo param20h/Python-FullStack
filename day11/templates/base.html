@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}My Website{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <main>
+        {% block content %}
+        <!-- Child templates will fill this -->
+        {% endblock %}
+    </main>
+    
+    <footer>
+        {% block footer %}
+        <p>&copy; 2026 My Website</p>
+        {% endblock %}
+    </footer>
+</body>
+</html>

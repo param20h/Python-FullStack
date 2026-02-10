@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: helloprince
+Version: 0.0.2
+Summary: My first Python package
+Author-email: Paramjit Singh <parambrar862@gmail.com>
+License: MIT
+Project-URL: Homepage, https://github.com/param20h
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# helloprince
+
+My first Python package.  
+Built with curiosity, caffeine, and courage ☕🚀
+
+## Usage
+```python
+from helloprince import hello
+print(hello())
